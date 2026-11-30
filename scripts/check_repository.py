@@ -1,8 +1,10 @@
 """Check MATLAB entry names, local Markdown targets/anchors and the data checksum."""
 import argparse
+import csv
 import hashlib
 import html
 import json
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -106,6 +108,68 @@ def check_document_link(document, target):
     return True, bool(fragment)
 
 
+def check_example():
+    """Keep the published routes, score history and timetable in agreement."""
+    folder = ROOT / 'examples'
+    result = json.loads((folder / 'result.json').read_text(encoding='utf-8'))
+    with (folder / 'history.csv').open(newline='', encoding='utf-8') as handle:
+        history = list(csv.DictReader(handle))
+    with (folder / 'routes.csv').open(newline='', encoding='utf-8') as handle:
+        visits = list(csv.DictReader(handle))
+    with (folder / 'schedule.csv').open(newline='', encoding='utf-8') as handle:
+        schedule = list(csv.DictReader(handle))
+    close = lambda a, b: math.isclose(float(a), float(b), rel_tol=0, abs_tol=1e-10)
+    require(len(history) == result['configuration']['MaxIterations'] + 1,
+            'Example history length differs from its configuration')
+    require(close(history[0]['current_score'], result['initial_score']) and
+            close(history[-1]['best_score'], result['best_score']),
+            'Example history and result scores differ')
+    previous = float('inf')
+    for iteration, row in enumerate(history):
+        current, best = float(row['current_score']), float(row['best_score'])
+        require(int(row['iteration']) == iteration and math.isfinite(current) and
+                math.isfinite(best) and best <= current + 1e-10 and best <= previous + 1e-10,
+                'Invalid example objective history')
+        previous = best
+    for key, score in [('initial_objective', 'initial_score'), ('objective', 'best_score')]:
+        parts = result[key]
+        require(close(parts['score'], result[score]) and
+                close(parts['weighted_total'], 1000 * result[score]) and
+                close(parts['weighted_cost'] + parts['weighted_service_quality'],
+                      parts['weighted_total']), 'Example objective components do not add up')
+    require(len(visits) == sum(map(len, result['best_routes'])), 'Example visit count differs')
+    require(len(schedule) == sum(len(route) + 2 for route in result['best_routes'] if route),
+            'Example timetable row count differs')
+    for vehicle, route in enumerate(result['best_routes'], 1):
+        route_rows = [row for row in visits if int(row['vehicle']) == vehicle]
+        require([int(row['node']) for row in route_rows] == route and
+                [int(row['position']) for row in route_rows] == list(range(1, len(route)+1)),
+                f'Example route visits differ for vehicle {vehicle}')
+        rows = [row for row in schedule if int(row['vehicle']) == vehicle]
+        if not route:
+            require(not rows, f'Unused vehicle {vehicle} has a timetable')
+            continue
+        require([int(row['node']) for row in rows[1:-1]] == route and
+                [int(row['position']) for row in rows] == list(range(len(route)+2)),
+                f'Example timetable visits differ for vehicle {vehicle}')
+        require(rows[0]['node'] == rows[-1]['node'] and
+                int(rows[0]['node']) > 2 * result['requests'], 'Example return depot differs')
+        load, departure = 0, -float('inf')
+        for position, row in enumerate(rows):
+            node = int(row['node'])
+            start, end = float(row['service_start']), float(row['departure'])
+            require(math.isfinite(start) and math.isfinite(end) and departure <= start <= end,
+                    f'Invalid example timetable order for vehicle {vehicle}')
+            if 0 < position < len(rows)-1:
+                load += 1 if node <= result['requests'] else -1
+            require(int(row['load_after_service']) == load and
+                    0 <= load <= result['capacities'][vehicle-1],
+                    f'Invalid example load for vehicle {vehicle}')
+            departure = end
+        require(load == 0, f'Vehicle {vehicle} returns with passengers')
+    return len(schedule)
+
+
 def inspect():
     markdown_anchors.cache_clear()
     manifest = json.loads((ROOT / "data" / "data_inventory.json").read_text(encoding="utf-8"))
@@ -130,7 +194,9 @@ def inspect():
             local, anchored = check_document_link(path, target)
             links += local
             anchors += anchored
+    schedule_rows = check_example()
     return {"mat_checksum_valid": True, "root_function_names_checked": len(checked),
+            "example_files_consistent": True, "example_schedule_rows_checked": schedule_rows,
             "local_links_checked": links, "local_anchors_checked": anchors}
 
 

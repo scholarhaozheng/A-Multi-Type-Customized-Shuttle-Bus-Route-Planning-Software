@@ -55,6 +55,7 @@ assert(abs(directedCost-0.2202) < 1e-12); checks = checks+1;
 checks = checks + support_regressions();
 checks = checks + input_regressions();
 checks = checks + saved_instance_regressions(root);
+checks = checks + schedule_export_regressions(root);
 
 assert(SelectALNSNeighbor([12;11],[true;true],10) == 0); checks = checks+1;
 assert(SelectALNSNeighbor([9;11],[true;true],10) == 1); checks = checks+1;
@@ -174,6 +175,50 @@ end
 
 function remove_mat_fixtures(folder)
 names = {'wrapped.mat','flat.mat','mixed.mat','other.mat','malformed.mat'};
+for k = 1:numel(names)
+    file = fullfile(folder,names{k});
+    if exist(file,'file') == 2
+        if exist('OCTAVE_VERSION','builtin')
+            [status,message] = unlink(file);
+            assert(status == 0,message);
+        else
+            delete(file);
+        end
+    end
+end
+
+if exist(folder,'dir') == 7, rmdir(folder); end
+end
+
+function checks = schedule_export_regressions(root)
+% The exported timetable must agree with solver times, loads and depot visits.
+folder = tempname(fullfile(root,'results'));
+mkdir(folder);
+cleanupFiles = onCleanup(@() remove_run_fixtures(folder)); %#ok<NASGU>
+data = make_demo_instance();
+run = MDVRPTW(data,struct('MaxIterations',0,'OutputDir',folder));
+rows = dlmread(fullfile(folder,'schedule.csv'),',',1,0);
+assert(isequal(size(rows),[18 6])); checks = 1;
+for v = 1:data.vhcnum
+    actual = rows(rows(:,1) == v,:);
+    route = run.bestSolution{v};
+    loads = CapacityPunishment(v,route,data.demand,data.vhccapacity);
+    expected = [repmat(v,numel(route)+2,1), (0:numel(route)+1)', ...
+        [data.vhcdepot(v),route,data.vhcdepot(v)]', ...
+        [data.vhcstarttime(v,1),run.validation.arrivals{v},run.validation.returnTimes(v)]', ...
+        [data.vhcstarttime(v,1),run.validation.departures{v},run.validation.returnTimes(v)]', ...
+        [0,loads,0]'];
+    assert(max(abs(actual(:)-expected(:))) < 1e-10); checks = checks+1;
+end
+data.inisolution1 = {[1 7]; []; []};
+data.inireject1 = (2:data.demand)';
+MDVRPTW(data,struct('MaxIterations',0,'OutputDir',folder));
+rows = dlmread(fullfile(folder,'schedule.csv'),',',1,0);
+assert(isequal(size(rows),[4 6]) && all(rows(:,1) == 1)); checks = checks+1;
+end
+
+function remove_run_fixtures(folder)
+names = {'result.mat','history.csv','routes.csv','schedule.csv'};
 for k = 1:numel(names)
     file = fullfile(folder,names{k});
     if exist(file,'file') == 2

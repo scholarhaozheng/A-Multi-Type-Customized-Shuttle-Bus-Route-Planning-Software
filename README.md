@@ -34,7 +34,7 @@ The default run uses seed 7, five iterations and three candidate plans per itera
 
 `Pi` and `Di` mark the pickup and drop-off of request `i`. Squares mark depots, colors distinguish vehicles, and arrows show travel direction. Coordinates are synthetic.
 
-See the [complete example](examples/README.md) for initial and best-found routes, score components and downloadable outputs.
+See the [complete example](examples/README.md) for initial and best-found routes, score components, passenger-load timelines and downloadable outputs.
 
 ## How the search works
 

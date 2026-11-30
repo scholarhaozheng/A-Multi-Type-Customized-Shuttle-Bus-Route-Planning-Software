@@ -140,6 +140,14 @@ assert(isequal(result.bestSolution,one.inisolution1) && ...
     ~any(result.selectedOperators(:)) && isempty(result.tabuMemory));
 checks = checks+1;
 
+% Driving time includes every leg for either route-vector orientation.
+t = [0 3;19 0];
+for route = {[1 2],[1;2]}
+    within = CalculatingTotalTime(1,route{1},1,1,[0 100],[0 100], ...
+        [0 0],t,[2 5],10,1,1,8);
+    assert(~within); checks = checks+1;
+end
+
 % A failed one-way transfer must not prune a feasible balanced exchange.
 xy = [1 0;8 8;8 4;3 8;5 0;4 4;7 7;8 2;1 9];
 t = zeros(9);

@@ -135,11 +135,19 @@ set, the files are:
 | `result.mat` | One structure named `result` |
 | `history.csv` | Numeric rows `[iteration, currentScore, bestScore]`; no header; starts at iteration zero |
 | `routes.csv` | Header `vehicle,position,node`, followed by the best solution's visits; implicit depot legs are omitted |
+| `schedule.csv` | Best-route service times and loads for active vehicles, including departure from and return to the assigned depot |
 | `instance.mat` | Added by `run_demo`; one reusable structure named `data` |
 
 Each iteration contributes one history row even if no move is accepted. The
 current score can increase; the best score never increases. Files with these names
 are replaced when the same output directory is reused.
+
+`schedule.csv` has columns `vehicle,position,node,service_start,departure,load_after_service`.
+Position `0` is departure from the assigned depot; the final position is the return.
+At customer visits, `service_start` includes any early-arrival waiting and
+`departure` adds the service duration. Loads are the number of passengers remaining
+onboard after that visit. Depot rows have equal service-start and departure times
+and zero load. Empty vehicle routes produce no schedule rows.
 
 From the repository root, reload a saved result or rerun its input with:
 

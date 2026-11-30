@@ -170,6 +170,28 @@ if ~isempty(options.OutputDir)
     for v = 1:numel(best)
         for p = 1:numel(best{v}), fprintf(fid,'%d,%d,%d\n',v,p,best{v}(p)); end
     end
+    writeSchedule(fullfile(options.OutputDir,'schedule.csv'),best,data,result.validation);
+end
+end
+
+function writeSchedule(filename,routes,data,validation)
+% Service times and loads for active vehicles, including both depot visits.
+fid = fopen(filename,'w');
+if fid < 0, error('Shuttle:Output','Cannot open schedule.csv.'); end
+cleanupFile = onCleanup(@() fclose(fid)); %#ok<NASGU>
+fprintf(fid,'vehicle,position,node,service_start,departure,load_after_service\n');
+for v = 1:numel(routes)
+    route = routes{v};
+    if isempty(route), continue; end
+    start = data.vhcstarttime(v,1);
+    fprintf(fid,'%d,0,%d,%.15g,%.15g,0\n',v,data.vhcdepot(v),start,start);
+    loads = CapacityPunishment(v,route,data.demand,data.vhccapacity);
+    for p = 1:numel(route)
+        fprintf(fid,'%d,%d,%d,%.15g,%.15g,%d\n',v,p,route(p), ...
+            validation.arrivals{v}(p),validation.departures{v}(p),loads(p));
+    end
+    back = validation.returnTimes(v);
+    fprintf(fid,'%d,%d,%d,%.15g,%.15g,0\n',v,numel(route)+1,data.vhcdepot(v),back,back);
 end
 end
 
