@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Multi-type customized shuttle bus route planning with ALNS and Tabu Search. Explore a six-request example, vehicle routes, service schedules, and runnable MATLAB and GNU Octave code.">
+  <meta name="theme-color" content="#102d34">
+  <title>Multi-Type Customized Shuttle Bus Route Planning</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Customized shuttle bus route planning home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25V10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v15M7 18h18M7 12h18M11 25v3m10-3v3"/><circle cx="12" cy="22" r="1"/><circle cx="20" cy="22" r="1"/></svg><span>CUSTOMIZED SHUTTLE<span class="brand-sub">BUS ROUTE PLANNING</span></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+  <nav id="navigation" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#algorithm">Algorithm</a><a href="#example">Example</a><a href="#run">Run the code</a><a href="#paper">Paper</a><a class="nav-github" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software">GitHub</a></nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">INFORMATION · 12(10), 429 <span>2021</span></p>
+      <p class="project-name">Multi-type customized shuttle bus route planning</p>
+      <h1>Multi-type shuttle<br><em>route planning.</em></h1>
+      <p class="hero-intro">Optimize passenger pickup and drop-off routes for vehicles of different capacities, subject to service time windows and depot-return deadlines.</p>
+      <div class="actions"><a class="button button-accent" href="#example">Explore the example</a><a class="button button-outline" href="#run">Run in MATLAB / Octave</a></div>
+      <p class="authors">Paper authors: Hao Zheng · Xingchen Zhang · Junhua Chen</p>
+    </div>
+    <div class="service-sequence">
+      <div class="sequence-label"><span>VEHICLE 1 SERVICE SEQUENCE</span><span>SYNTHETIC EXAMPLE</span></div>
+      <h2>Pickup and drop-off<br>schedule</h2>
+      <div class="sequence" aria-label="Vehicle 1 best visited route: depot 1, pickup 4, drop-off 4, pickup 3, drop-off 3, return to depot 1">
+        <div class="sequence-stop depot"><span class="stop-mark"></span><span>Depot 1</span><small>Depart<br>0 min</small></div>
+        <div class="sequence-stop pickup"><span class="stop-mark">P4</span><span>Pick up</span><small>16.125 min</small></div>
+        <div class="sequence-stop delivery"><span class="stop-mark">D4</span><span>Drop off</span><small>22.597 min</small></div>
+        <div class="sequence-stop pickup"><span class="stop-mark">P3</span><span>Pick up</span><small>30.254 min</small></div>
+        <div class="sequence-stop delivery"><span class="stop-mark">D3</span><span>Drop off</span><small>36.726 min</small></div>
+        <div class="sequence-stop depot"><span class="stop-mark"></span><span>Depot 1</span><small>Return<br>55.814 min</small></div>
+      </div>
+      <div class="sequence-footer"><strong>V1 <span>2 seats</span></strong><p>Best visited plan · service-start times<br>Stop sequence, not geographic scale</p></div>
+    </div>
+  </div>
+  <div class="container hero-bottom"><span>ADAPTIVE LARGE NEIGHBORHOOD SEARCH + TABU SEARCH</span><a href="https://doi.org/10.3390/info12100429">Read the journal article</a></div>
+</section>
+
+<section class="example-summary" aria-label="Synthetic example at a glance"><div class="container band-grid"><div><strong>6</strong><span>passenger requests</span></div><div><strong>3</strong><span>vehicles · 2 / 3 / 4 seats</span></div><div><strong>2</strong><span>departure & return depots</span></div><div><strong>5</strong><span>iterations in the example</span></div></div></section>
+
+<section class="section container" id="overview">
+  <p class="eyebrow section-kicker">ROUTING MODEL</p>
+  <div class="section-heading"><h2>Routing constraints<br><em>and objective.</em></h2><p>The model assigns passenger requests to vehicles and determines their visit order, balancing operating costs and service-quality penalties under spatially and temporally uneven demand.</p></div>
+  <div class="overview-grid"><article class="objective-panel"><span class="small-label">WHAT THE SEARCH MINIMIZES</span><h3>Weighted routing objective</h3><p class="formula"><span>score</span> = (C + Q) / 1000</p><p><strong>C</strong> combines fixed vehicle costs, elapsed operating time and waiting. <strong>Q</strong> penalizes deviations from preferred pickup and delivery times, plus journey-time deviations from direct travel.</p><a class="text-link" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md#objective">Read the objective definition</a></article><div class="constraint-list"><article><span class="constraint-symbol" aria-hidden="true">P / D</span><div><h3>Request coverage and precedence</h3><p>Serve each included request once, with pickup before drop-off on its direct route.</p></div></article><article><span class="constraint-symbol" aria-hidden="true">Seats</span><div><h3>Vehicle capacity</h3><p>Track passenger loads against each vehicle’s seating capacity, starting empty.</p></div></article><article><span class="constraint-symbol" aria-hidden="true">t</span><div><h3>Service and depot time windows</h3><p>Start service inside customer windows and return to the assigned depot within its deadline.</p></div></article></div></div>
+  <p class="scope-note">The default search optimizes the requests already served by a supplied starting plan, with one passenger per request and a return to each vehicle’s original depot.</p>
+</section>
+
+<section class="method-section" id="algorithm"><div class="section container">
+  <p class="eyebrow section-kicker">ALGORITHM</p>
+  <div class="section-heading"><h2>ALNS with<br><em>Tabu Search.</em></h2><p>Adaptive Large Neighborhood Search (ALNS) changes groups of requests. Tabu Search guides the next move and discourages immediately reversing recent assignments.</p></div>
+  <ol class="method-flow"><li><h3>Initial solution</h3><p>Load feasible routes, validate them and calculate the initial score.</p></li><li><h3>Removal and insertion</h3><p>Select removal and insertion operators; reinsert requests while checking route constraints.</p></li><li><h3>Tabu selection</h3><p>Take the best admissible candidate. A new best score can override the tabu rule.</p></li><li><h3>Operator adaptation</h3><p>Retain the best plan, credit the operators and update their weights at segment boundaries.</p></li></ol>
+  <div class="method-detail"><p><strong>Five removal operators. Two insertion operators.</strong><br>Random-start and greedy insertion explore alternative request assignments. The loop ends at the specified iteration limit.</p><a class="button button-dark" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/ALGORITHM.md">Explore the algorithm</a></div>
+  <details class="scope-detail"><summary>Transfer candidate evaluation</summary><p>The default search uses direct service. Optional transfer routines construct request exchanges between routes using independent clocks; synchronized passenger transfers are not included in the feasibility checks. See the <a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md#transfer-candidate-interface">transfer-candidate interface</a> for the exact feasibility fields.</p></details>
+</div></section>
+
+<section class="section container" id="example">
+  <p class="eyebrow section-kicker">SYNTHETIC INSTANCE</p>
+  <div class="section-heading"><h2>Six-request<br><em>routing example.</em></h2><p>Initial and best visited routes for six passenger requests, three vehicles and two depots. The service timetable records each vehicle’s pickup and drop-off sequence and passenger loads.</p></div>
+  <div class="experiment-label"><strong>Synthetic example</strong><span>Seed 7 · 5 iterations · 3 candidates per iteration · transfers off</span></div>
+  <div class="example-grid">
+    <figure class="route-figure"><div class="figure-toolbar"><h3 id="route-heading">Best visited routes</h3><div class="route-switch" role="group" aria-label="Choose route plan" hidden><button type="button" data-plan="initial" aria-pressed="false">Initial</button><button type="button" data-plan="best" aria-pressed="true">Best visited</button></div></div><img id="route-map" src="assets/routes-best.svg" width="411" height="443" alt="Best visited routes on synthetic coordinates: V1 serves requests 4 then 3, V2 serves 5 then 6, and V3 serves 2 then 1. Each vehicle returns to its depot."><figcaption>Circles: pickups (P). Triangles: drop-offs (D). Squares: depots. Arrows show direction; coordinates are synthetic kilometres. <a id="map-full" href="assets/routes-best.svg" target="_blank" rel="noopener">View full-size map</a></figcaption><noscript><p><a href="assets/routes-initial.svg">View the initial route map</a></p></noscript></figure>
+    <div class="result-panel"><p class="small-label">WEIGHTED OBJECTIVE · LOWER IS BETTER</p><div class="score-pair"><div><span>Initial</span><strong>0.691171</strong></div><div class="best-score"><span>Best visited</span><strong>0.609657</strong></div></div><div class="result-table-wrap"><table class="score-table"><caption>Objective components</caption><thead><tr><th scope="col">Component</th><th scope="col">Initial</th><th scope="col">Best visited</th></tr></thead><tbody><tr><th scope="row">Cost terms</th><td>0.097304</td><td>0.118600</td></tr><tr><th scope="row">Service-quality penalties</th><td>0.593868</td><td>0.491057</td></tr></tbody></table></div><p class="interpretation">Service-quality penalties fall while cost terms rise. Their combined score improves; all six requests remain served by three vehicles.</p><div class="route-list" aria-live="polite" aria-atomic="true"><h4 id="route-list-heading">Best visited stop order</h4><p><strong class="vehicle v1">V1</strong><span id="route-v1">P4 · D4 · P3 · D3</span><small>Depot 1 · 2 seats</small></p><p><strong class="vehicle v2">V2</strong><span id="route-v2">P5 · D5 · P6 · D6</span><small>Depot 2 · 3 seats</small></p><p><strong class="vehicle v3">V3</strong><span id="route-v3">P2 · D2 · P1 · D1</span><small>Depot 1 · 4 seats</small></p></div><p class="small-note">Each route begins and ends at the named depot. P4 and D4 are the pickup and drop-off of the same request.</p></div>
+  </div>
+  <div class="schedule-heading"><div><p class="small-label">BEST VISITED PLAN</p><h3>Service schedules and passenger loads</h3></div><p>All three vehicles reach a peak load of one passenger and return before the 180-minute deadline.</p></div>
+    <figure class="schedule-figure"><img src="assets/passenger-loads.svg" width="432" height="486" loading="lazy" alt="Passenger load timelines for the best plan: each vehicle carries one passenger at a time. V1 returns at 55.814 minutes, V2 at 59.081, and V3 at 43.340; seating capacities are 2, 3 and 4."><figcaption>Load steps occur at departure, after each stop’s two-minute service. Times are minutes on the instance clock. Each panel shows its own capacity scale. <a href="assets/passenger-loads.svg" target="_blank" rel="noopener">View full-size timeline</a></figcaption></figure>
+  <div class="return-grid"><div><span class="vehicle v1">V1</span><strong>55.814 <small>min</small></strong><span>return · peak load 1 / 2 seats</span></div><div><span class="vehicle v2">V2</span><strong>59.081 <small>min</small></strong><span>return · peak load 1 / 3 seats</span></div><div><span class="vehicle v3">V3</span><strong>43.340 <small>min</small></strong><span>return · peak load 1 / 4 seats</span></div></div>
+  <details class="scope-detail"><summary>Example configuration and result files</summary><div class="configuration-grid"><div><h4>Instance parameters</h4><ul><li>One passenger per request; synthetic coordinates in kilometres.</li><li>Travel: 2 minutes/km. Service: 2 minutes/stop.</li><li>Pickup windows: 10–60 min. Drop-off windows: 20–100 min.</li><li>Vehicle departure: 0 min. Return deadline: 180 min.</li></ul></div><div><h4>Runtime and results</h4><p>Results were computed with GNU Octave 11.3.0 on Windows. Random sequences may differ between runtimes. The reported routes are the best visited during the five-iteration run. The synthetic instance is separate from the article’s experiments.</p><p>The score is the weighted solver objective, not the total cost reported in the paper.</p></div></div><div class="download-links"><a href="assets/result.json" download>Result JSON</a><a href="assets/schedule.csv" download>Schedule CSV</a><a href="assets/routes.csv" download>Routes CSV</a><a href="assets/history.csv" download>Search history CSV</a><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/tree/master/examples">Complete example</a></div></details>
+</section>
+
+<section class="run-section" id="run"><div class="section container">
+  <p class="eyebrow section-kicker">QUICK START</p>
+  <div class="section-heading"><h2>MATLAB and<br><em>GNU Octave.</em></h2><p>The example creates its own inputs. Run the MATLAB code in MATLAB or GNU Octave, then inspect the saved routes, score history and service schedule.</p></div>
+  <div class="run-grid"><div><ol class="run-steps"><li><strong>Get the repository.</strong><p><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/archive/refs/heads/master.zip">Download the ZIP</a> and extract it, or clone from GitHub.</p></li><li><strong>Open MATLAB or GNU Octave.</strong><p>Set the current folder to the repository root, containing <code>run_demo.m</code>.</p></li><li><strong>Run the example.</strong><p>Inspect <code>result.bestCost</code> and <code>result.bestSolution</code>. Files are saved under <code>results/demo/</code>.</p></li></ol><p class="runtime-note"><strong>MATLAB:</strong> syntax target R2016b or newer.<br><strong>Example runtime:</strong> GNU Octave 11.3.0 on Windows.<br>Base MATLAB functions; no additional toolbox required.</p></div><div><div class="code-card"><div class="code-header"><span>MATLAB / GNU OCTAVE</span><button type="button" class="copy-button" data-copy="example-code" hidden>Copy code</button></div><pre><code id="example-code">result = run_demo;
+
+result.bestCost
+result.bestSolution</code></pre><div class="code-output"><span>EXAMPLE OBJECTIVE VALUES</span><code>Initial score:      0.691171390
+Best visited score: 0.609657335</code></div></div><p class="output-note">Outputs include <code>instance.mat</code>, <code>result.mat</code>, <code>history.csv</code>, <code>routes.csv</code> and <code>schedule.csv</code>.</p><p class="small-note">To generate route maps and passenger-load timelines, run <code>scripts/plot_demo.py</code> with NumPy, SciPy and Matplotlib. These packages are separate from the solver.</p></div></div>
+  <div class="resource-grid"><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/MDVRPTW.m"><span>SOLVER ENTRY</span><strong>MDVRPTW.m</strong><p>Optimize supplied routes from a structure or MAT file.</p></a><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/DATA.md"><span>INPUTS & OPTIONS</span><strong>Adapt the instance</strong><p>Node IDs, time units, route arrays and run settings.</p></a><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/tests/run_tests.m"><span>TESTS</span><strong>Regression suite</strong><p>Coverage, capacity, timing, loading and search tests.</p></a></div>
+  <p class="scope-note">Add only the repository root to the MATLAB path; keep <code>legacy/</code> off the executable path. Optimization requires a feasible starting plan.</p>
+</div></section>
+
+<section class="section container paper-section" id="paper">
+  <p class="eyebrow section-kicker">PUBLICATION</p>
+  <div class="paper-grid"><div><h2>Associated<br><em>publication.</em></h2><p>The article studies customized shuttle transit under uneven demand in space and time, including short periods of intense demand (“super-peak”). Its experiments compare services with and without transfers.</p><p>The article’s experiments use separate demand instances and cost totals. Published results are available in the article and the repository README.</p><div class="actions"><a class="button button-dark" href="https://doi.org/10.3390/info12100429">Read the paper</a><a class="text-link" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software#results-reported-in-the-paper">Paper results in the README</a></div></div><article class="paper-card"><span class="journal-label">INFORMATION · 12(10), 429 · 2021</span><h3>Study on Customized Shuttle Transit Mode Responding to Spatiotemporal Inhomogeneous Demand in Super-Peak</h3><p>Hao Zheng, Xingchen Zhang & Junhua Chen</p><a href="https://doi.org/10.3390/info12100429">doi:10.3390/info12100429</a></article></div>
+  <details class="citation-block"><summary>Cite this work <span>BibTeX</span></summary><div class="citation-actions"><a href="assets/citation.bib" download>Download .bib</a><button type="button" class="copy-button" data-copy="bibtex" hidden>Copy BibTeX</button></div><pre><code id="bibtex">@article{zheng2021customized,
+  author  = {Zheng, Hao and Zhang, Xingchen and Chen, Junhua},
+  title   = {Study on Customized Shuttle Transit Mode Responding to
+             Spatiotemporal Inhomogeneous Demand in Super-Peak},
+  journal = {Information},
+  year    = {2021},
+  volume  = {12},
+  number  = {10},
+  pages   = {429},
+  doi     = {10.3390/info12100429}
+}</code></pre></details>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>CUSTOMIZED SHUTTLE BUS ROUTE PLANNING</strong></div><div><a href="#top">Back to top</a><a href="https://doi.org/10.3390/info12100429">Publication</a><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software">GitHub repository</a></div></div></footer>
+<p class="copy-status" role="status" aria-live="polite"></p>
+</body>
+</html>
