@@ -33,8 +33,6 @@ for j=1:DeteleNumA
 end
 if size(eList,2)==2
     if eList(1,1)==eList(1,2)
-        display('Stop here!!!! eList is wrong');
-        eList
         error('MDVRPTW:DuplicateRemoval','A request was selected twice for removal.');
     end
 end
@@ -61,8 +59,6 @@ for j=1:DeteleNumB
 end
 if size(fList,2)==2
     if fList(1,1)==fList(1,2)
-        display('Stop here!!!! fList is wrong');
-        fList
         error('MDVRPTW:DuplicateRemoval','A request was selected twice for removal.');
     end
 end

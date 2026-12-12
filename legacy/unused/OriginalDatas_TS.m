@@ -25,10 +25,10 @@ vhcdepot = xlsread('.\vehcleinfomation.xlsx','O2:O16');
 vhcstarttime = xlsread('.\vehcleinfomation.xlsx','F2:G16');
 vhcendtime = xlsread('.\vehcleinfomation.xlsx','H2:I16');
 fixedcost = xlsread('.\vehcleinfomation.xlsx','J2:J16');%车辆固定成本
-% ck = xlsread('C:\Users\lenovo\Desktop\定制公交线路规划程序\vehcleinfomation.xlsx','K2:K21');%车辆运行单位长度成本
+% ck = xlsread('.\vehcleinfomation.xlsx','K2:K21');%车辆运行单位长度成本
 cwk = xlsread('.\vehcleinfomation.xlsx','L2:L16');%车辆等待单位时间成本
 ctk = xlsread('.\vehcleinfomation.xlsx','M2:M16');%车辆运行单位时间成本
-% L0 = xlsread('C:\Users\lenovo\Desktop\定制公交线路规划程序\vehcleinfomation.xlsx','N2:N21');%固定成本所能运行的距离
+% L0 = xlsread('.\vehcleinfomation.xlsx','N2:N21');%固定成本所能运行的距离
 
 %计算场站-需求timematrix矩阵
 % vhcdemanddistancematrix = generatedismatrix1(vhclocation,demandlocation);%----函数:生成一个N*2M的距离矩阵，行下标为各起点，列下表为各终点

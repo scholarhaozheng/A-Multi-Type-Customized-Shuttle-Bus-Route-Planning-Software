@@ -8,11 +8,6 @@ YN = 1;
 if (M ~= 0)
     Tbegin = vhcstarttime(vhcindex,1); %%时间窗上限发车
     FstNode = solution(1,1);%%%%车辆链中的第一个节点
-% %     if FstNode>100
-% %         save debug0421
-% %         display('Wrong')
-% %         pause(100000000000)
-% %     end
     TravelTime = vhcdemandtimematrix(vhcindex,FstNode);%%%车辆从出发点a到d需要走多久
     %%%%%%车辆链中第一个节点是否可以被服务
     if Tbegin + TravelTime > demandstarttime(FstNode,2)%%%车辆链中第一个节点最晚到达时间

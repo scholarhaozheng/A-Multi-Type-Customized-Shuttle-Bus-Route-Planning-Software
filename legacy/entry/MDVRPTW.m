@@ -51,11 +51,11 @@ clc;
 % % % vhcstarttime = xlsread('.\vechleinfomation0730_1000.xlsx',1,['F2:G' num2str(indexv)]);
 % % % vhcendtime = xlsread('.\vechleinfomation0730_1000.xlsx',1,['H2:I' num2str(indexv)]);
 % % % fixedcost = xlsread('.\vechleinfomation0730_1000.xlsx',1,['J2:J' num2str(indexv)]); % Fixed vehicle cost
-% % % % ck = xlsread('C:\Users\lenovo\Desktop\custom_bus_routing_program\vechleinfomation0730_1000airport.xlsx','K2:K21'); % Vehicle operating cost per unit distance
+% % % % ck = xlsread('.\vechleinfomation0730_1000airport.xlsx','K2:K21'); % Vehicle operating cost per unit distance
 % % % cwk = xlsread('.\vechleinfomation0730_1000.xlsx',1,['L2:L' num2str(indexv)]); % Vehicle waiting cost per unit time
 % % % ctk = xlsread('.\vechleinfomation0730_1000.xlsx',1,['M2:M' num2str(indexv)]); % Vehicle operating cost per unit time
 % % % depotendtime=[demand*2+tsNum+1,780;demand*2+tsNum+2,780;demand*2+tsNum+3,780;demand*2+tsNum+4,780;demand*2+tsNum+5,780;];
-% % % % L0 = xlsread('C:\Users\lenovo\Desktop\custom_bus_routing_program\vechleinfomation0730_1000airport.xlsx','N2:N21'); % Distance that can be run with fixed cost
+% % % % L0 = xlsread('.\vechleinfomation0730_1000airport.xlsx','N2:N21'); % Distance that can be run with fixed cost
 % % % 
 % % % % Calculate depot-to-demand time matrix
 % % % % vhcdemanddistancematrix = generatedismatrix1(vhclocation,demandlocation); % ---- Function: generate a distance matrix of size N*2M, where rows correspond to starting points and columns correspond to destination points
@@ -113,11 +113,11 @@ clc;
 % % % vhcstarttime = xlsread('.\vechleinfomation0730_1000.xlsx',1,['F2:G' num2str(indexv)]);
 % % % vhcendtime = xlsread('.\vechleinfomation0730_1000.xlsx',1,['H2:I' num2str(indexv)]);
 % % % fixedcost = xlsread('.\vechleinfomation0730_1000.xlsx',1,['J2:J' num2str(indexv)]); % Fixed vehicle cost
-% % % % ck = xlsread('C:\Users\lenovo\Desktop\custom_bus_routing_program\vechleinfomation0730_1000airport.xlsx','K2:K21'); % Vehicle operating cost per unit distance
+% % % % ck = xlsread('.\vechleinfomation0730_1000airport.xlsx','K2:K21'); % Vehicle operating cost per unit distance
 % % % cwk = xlsread('.\vechleinfomation0730_1000.xlsx',1,['L2:L' num2str(indexv)]); % Vehicle waiting cost per unit time
 % % % ctk = xlsread('.\vechleinfomation0730_1000.xlsx',1,['M2:M' num2str(indexv)]); % Vehicle operating cost per unit time
 % % % depotendtime=[demand*2+tsNum+1,780;demand*2+tsNum+2,780;demand*2+tsNum+3,780;demand*2+tsNum+4,780;demand*2+tsNum+5,780;];
-% % % % L0 = xlsread('C:\Users\lenovo\Desktop\custom_bus_routing_program\vechleinfomation0730_1000airport.xlsx','N2:N21'); % Distance that can be run with fixed cost
+% % % % L0 = xlsread('.\vechleinfomation0730_1000airport.xlsx','N2:N21'); % Distance that can be run with fixed cost
 % % % 
 % % % % Calculate depot-to-demand time matrix
 % % % % vhcdemanddistancematrix = generatedismatrix1(vhclocation,demandlocation); % ---- Function: generate a distance matrix of size N*2M, where rows correspond to starting points and columns correspond to destination points

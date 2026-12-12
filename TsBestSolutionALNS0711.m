@@ -163,20 +163,6 @@ else
                         TS_successful_num=TS_successful_num+1;
                         TsSuccessfulCosts(TS_successful_num)=TsSuccessfulCost;
                         TsSuccessfulSolutions{TS_successful_num}=TS_solution;
-                        % %                         WrongOrNotA=find(solutionAnew==201);
-                        % %                         WrongOrNotB=find(solutionBnew==201);
-                        % %                         if isempty(WrongOrNotA)
-                        % %                             display(['ATsToB_options is empty Wrong A! l=' num2str(l)]);
-                        % %                             BTsToA
-                        % %                             save Debug0225.mat
-                        % %                             pause(600000);
-                        % %                         end
-                        % %                         if isempty(WrongOrNotB)
-                        % %                             display(['ATsToB_options is empty Wrong B!l=' num2str(l)])
-                        % %                             BTsToA
-                        % %                             save Debug0225.mat
-                        % %                             pause(600000);
-                        % %                         end
                     end
                 end
             elseif isempty(BTsToA_options)
@@ -198,18 +184,6 @@ else
                         TS_successful_num=TS_successful_num+1;
                         TsSuccessfulCosts(TS_successful_num)=TsSuccessfulCost;
                         TsSuccessfulSolutions{TS_successful_num}=TS_solution;
-                        % % %                         WrongOrNotA=find(solutionAnew==201);
-                        % % %                         WrongOrNotB=find(solutionBnew==201);
-                        % % %                         if isempty(WrongOrNotA)
-                        % % %                             display(['BTsToA_options is empty Wrong A!k=' num2str(k)]);
-                        % % %                             save Debug0225.mat
-                        % % %                             pause(600000);
-                        % % %                         end
-                        % % %                         if isempty(WrongOrNotB)
-                        % % %                             display(['BTsToA_options is empty Wrong B!k=' num2str(k)])
-                        % % %                             save Debug0225.mat
-                        % % %                             pause(600000);
-                        % % %                         end
                     end
                 end
             else
@@ -233,18 +207,6 @@ else
                             TS_successful_num=TS_successful_num+1;
                             TsSuccessfulCosts(TS_successful_num)=TsSuccessfulCost;
                             TsSuccessfulSolutions{TS_successful_num}=TS_solution;
-                            % % %                             WrongOrNotA=find(solutionAnew==201);
-                            % % %                             WrongOrNotB=find(solutionBnew==201);
-                            % % %                             if isempty(WrongOrNotA)
-                            % % %                                 display(['Wrong A!']);
-                            % % %                                 save Debug0225.mat
-                            % % %                                 pause(600000);
-                            % % %                             end
-                            % % %                             if isempty(WrongOrNotB)
-                            % % %                                 display(['Wrong B!'])
-                            % % %                                 save Debug0225.mat
-                            % % %                                 pause(600000);
-                            % % %                             end
                         end
                     end
                 end

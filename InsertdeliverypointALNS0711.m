@@ -1,6 +1,6 @@
 function [YON,solution] = InsertdeliverypointALNS0711(AwithFF,TS_point,TsAfterThis,BTsToA,ATsToB,demand,DemandF,epos,index,vhcstarttime,vhcendtime,demandstarttime,demandendtime,timematrix,vhcdemandtimematrix,vhccapacity,fixedcost,cwk,ctk,TravelTimeMax,op,tsop)
 % Insert a transfer, remove every outgoing delivery, then insert incoming ones.
-% This tests one vehicle; a coupled transfer schedule is checked separately.
+% Checks this vehicle only; transfer synchronization is not modeled.
 YON = 0;
 solution = [];
 route = [AwithFF(1:TsAfterThis),TS_point,AwithFF(TsAfterThis+1:end)];
