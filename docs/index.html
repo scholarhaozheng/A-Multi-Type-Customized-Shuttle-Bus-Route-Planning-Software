@@ -8,7 +8,9 @@
   <title>Multi-Type Customized Shuttle Bus Route Planning</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="method.css">
   <script src="site.js" defer></script>
+  <script src="method.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to content</a>
@@ -48,18 +50,83 @@
 <section class="example-summary" aria-label="Synthetic example at a glance"><div class="container band-grid"><div><strong>6</strong><span>passenger requests</span></div><div><strong>3</strong><span>vehicles · 2 / 3 / 4 seats</span></div><div><strong>2</strong><span>departure & return depots</span></div><div><strong>5</strong><span>iterations in the example</span></div></div></section>
 
 <section class="section container" id="overview">
-  <p class="eyebrow section-kicker">ROUTING MODEL</p>
-  <div class="section-heading"><h2>Routing constraints<br><em>and objective.</em></h2><p>The model assigns passenger requests to vehicles and determines their visit order, balancing operating costs and service-quality penalties under spatially and temporally uneven demand.</p></div>
-  <div class="overview-grid"><article class="objective-panel"><span class="small-label">WHAT THE SEARCH MINIMIZES</span><h3>Weighted routing objective</h3><p class="formula"><span>score</span> = (C + Q) / 1000</p><p><strong>C</strong> combines fixed vehicle costs, elapsed operating time and waiting. <strong>Q</strong> penalizes deviations from preferred pickup and delivery times, plus journey-time deviations from direct travel.</p><a class="text-link" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md#objective">Read the objective definition</a></article><div class="constraint-list"><article><span class="constraint-symbol" aria-hidden="true">P / D</span><div><h3>Request coverage and precedence</h3><p>Serve each included request once, with pickup before drop-off on its direct route.</p></div></article><article><span class="constraint-symbol" aria-hidden="true">Seats</span><div><h3>Vehicle capacity</h3><p>Track passenger loads against each vehicle’s seating capacity, starting empty.</p></div></article><article><span class="constraint-symbol" aria-hidden="true">t</span><div><h3>Service and depot time windows</h3><p>Start service inside customer windows and return to the assigned depot within its deadline.</p></div></article></div></div>
-  <p class="scope-note">The default search optimizes the requests already served by a supplied starting plan, with one passenger per request and a return to each vehicle’s original depot.</p>
+  <p class="eyebrow section-kicker">RESEARCH PROBLEM</p>
+  <div class="section-heading"><h2>Shuttle planning for<br><em>uneven demand.</em></h2><p>Passenger assignment and stop order jointly affect operating cost and passenger service. The study considers short demand surges and demand that is uneven in space and time.</p></div>
+  <div class="research-dimensions">
+    <article><h3>Passenger assignment</h3><p>Match pickup–delivery requests to vehicles with different seating capacities, operating from multiple depots.</p></article>
+    <article><h3>Route sequencing</h3><p>Order visits so that loads, pickup-before-delivery requirements, service windows and depot-return deadlines remain feasible.</p></article>
+    <article><h3>Coupled route changes</h3><p>Reassigning requests changes both vehicles’ schedules. The search rebuilds two routes together, evaluating assignment and visit order in the same neighborhood.</p></article>
+  </div>
+  <p class="scope-note model-reference"><span>The default search serves one passenger per request and preserves the starting plan’s served requests and assigned return depots.</span><a class="text-link" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md">Model and assumptions</a></p>
 </section>
 
 <section class="method-section" id="algorithm"><div class="section container">
   <p class="eyebrow section-kicker">ALGORITHM</p>
-  <div class="section-heading"><h2>ALNS with<br><em>Tabu Search.</em></h2><p>Adaptive Large Neighborhood Search (ALNS) changes groups of requests. Tabu Search guides the next move and discourages immediately reversing recent assignments.</p></div>
-  <ol class="method-flow"><li><h3>Initial solution</h3><p>Load feasible routes, validate them and calculate the initial score.</p></li><li><h3>Removal and insertion</h3><p>Select removal and insertion operators; reinsert requests while checking route constraints.</p></li><li><h3>Tabu selection</h3><p>Take the best admissible candidate. A new best score can override the tabu rule.</p></li><li><h3>Operator adaptation</h3><p>Retain the best plan, credit the operators and update their weights at segment boundaries.</p></li></ol>
-  <div class="method-detail"><p><strong>Five removal operators. Two insertion operators.</strong><br>Random-start and greedy insertion explore alternative request assignments. The loop ends at the specified iteration limit.</p><a class="button button-dark" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/ALGORITHM.md">Explore the algorithm</a></div>
-  <details class="scope-detail"><summary>Transfer candidate evaluation</summary><p>The default search uses direct service. Optional transfer routines construct request exchanges between routes using independent clocks; synchronized passenger transfers are not included in the feasibility checks. See the <a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md#transfer-candidate-interface">transfer-candidate interface</a> for the exact feasibility fields.</p></details>
+  <div class="section-heading"><h2>Two-route ALNS<br><em>with Tabu Search.</em></h2><p>ALNS exchanges requests between two routes and rebuilds their visit sequences. Tabu memory guides the next move, while the best solution is retained separately from the current search state.</p></div>
+  <figure class="search-figure" data-stage="0" aria-labelledby="search-figure-title">
+    <div class="search-plate">
+      <header class="search-plate-heading">
+        <div><h3 id="search-figure-title">A paired request exchange</h3><p>Direct-service neighborhood · schematic</p></div>
+        <div class="operator-family"><strong>5 removal · 2 insertion operators</strong><br>Adaptive selection for each candidate</div>
+      </header>
+      <div class="search-controls" role="group" aria-label="Request exchange steps" hidden>
+        <button type="button" data-step="0" aria-pressed="true">Select routes</button>
+        <button type="button" data-step="1" aria-pressed="false">Remove pairs</button>
+        <button type="button" data-step="2" aria-pressed="false">Reinsert pairs</button>
+        <button type="button" data-step="3" aria-pressed="false">Evaluate</button>
+        <button type="button" class="search-play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z"/></svg><span>Play sequence</span></button>
+      </div>
+      <div class="exchange-layout">
+        <div class="exchange-drawing">
+          <div class="exchange-scene" aria-hidden="true">
+            <div class="route-label route-a"><span>V1 · 2 seats</span><span>Depot 1</span></div>
+            <div class="route-line"><span class="route-direction"></span></div>
+            <div class="removed-pairs"><span class="removed-pairs-label">Removed request pairs</span><span class="pool-empty">Pickup and drop-off visits move together.</span></div>
+            <div class="route-label route-b"><span>V2 · 3 seats</span><span>Depot 2</span></div>
+            <div class="route-line route-b"><span class="route-direction"></span></div>
+            <span class="visit-token" data-token="P1" style="left:17%;top:41px">P1</span>
+            <span class="visit-token exchanged" data-token="P2" style="left:39%;top:41px">P2</span>
+            <span class="visit-token drop-off" data-token="D1" style="left:61%;top:41px">D1</span>
+            <span class="visit-token drop-off exchanged" data-token="D2" style="left:83%;top:41px">D2</span>
+            <span class="visit-token exchanged" data-token="P3" style="left:17%;top:266px">P3</span>
+            <span class="visit-token" data-token="P4" style="left:39%;top:266px">P4</span>
+            <span class="visit-token drop-off exchanged" data-token="D3" style="left:61%;top:266px">D3</span>
+            <span class="visit-token drop-off" data-token="D4" style="left:83%;top:266px">D4</span>
+          </div>
+          <p class="exchange-legend"><span><i aria-hidden="true"></i>P: pickup</span><span><i class="drop-off" aria-hidden="true"></i>D: drop-off</span><span><i class="depot" aria-hidden="true"></i>Start / return depot</span></p>
+        </div>
+        <div class="stage-description">
+          <p class="small-label">CONSTRUCTING ONE CANDIDATE</p>
+          <h4 id="method-stage-title">Select two active routes</h4>
+          <p id="method-stage-description">For each candidate, sample removal and insertion operators from their current weights, then select two nonempty routes.</p>
+          <p class="stage-note" id="method-stage-note">This illustration exchanges request 2 with request 3. Vehicle 3 and its requests remain unchanged.</p>
+        </div>
+      </div>
+      <div class="search-flow" aria-label="Candidate selection and solution update">
+        <div><h4>Candidate batch</h4><p>Generate alternatives from the same current plan. Check feasibility and evaluate them.</p></div>
+        <span class="flow-connector" aria-hidden="true"></span>
+        <div><h4>Tabu + aspiration</h4><p>Select the best admissible move. A new best score can override a tabu restriction.</p></div>
+        <span class="flow-connector" aria-hidden="true"></span>
+        <div><h4>Next current plan</h4><p>May accept a worse score to continue exploration.</p><div class="best-archive"><strong>Best visited plan</strong>Replaced only by an improvement.</div></div>
+      </div>
+      <div class="search-feedback">
+        <div class="feedback-return"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M37 5v18a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V6M1 12l5-6 5 6"/></svg><span>Next iteration</span></div>
+        <div class="feedback-note"><h4>Remember assignment reversals</h4><p>Update tabu memory after selection. If no move is admissible, keep the current plan.</p></div>
+        <div class="feedback-note"><h4>Adapt operator selection</h4><p>Credit selected operators and update their sampling weights at segment boundaries.</p></div>
+      </div>
+      <p class="search-exit">At the iteration limit, return the <strong>best visited plan</strong>.</p>
+    </div>
+    <figcaption>Illustrative feasible exchange of requests 2 and 3 from the synthetic instance. This explains candidate construction; the saved search results are presented below. Stop spacing is schematic.</figcaption>
+    <ol class="search-fallback">
+      <li>Start with V1: P1, P2, D1, D2; V2: P3, P4, D3, D4.</li>
+      <li>Remove the pickup and delivery visits of requests 2 and 3.</li>
+      <li>Reinsert across routes: V1 becomes P1, D1, P3, D3; V2 becomes P2, D2, P4, D4.</li>
+      <li>Evaluate this candidate alongside the other neighbors, then apply tabu selection and aspiration.</li>
+    </ol>
+    <p id="method-status" class="method-status" role="status" aria-live="polite" aria-atomic="true">Initial routes. Vehicle 1: P1, P2, D1, D2. Vehicle 2: P3, P4, D3, D4.</p>
+  </figure>
+  <div class="method-detail"><p><strong>Paired requests, coordinated route changes.</strong><br>Random-start and greedy insertion explore feasible positions on the receiving routes.</p><a class="button button-dark" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/ALGORITHM.md">Algorithm and source code</a></div>
+  <details class="scope-detail"><summary>Transfer candidate evaluation</summary><p>Transfers separate a passenger’s pickup and delivery legs across vehicles, requiring coordinated meeting times. The default search uses direct service. Optional transfer routines construct request exchanges between routes using independent clocks; synchronized passenger transfers are not included in the feasibility checks. See the <a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software/blob/master/docs/MODEL.md#transfer-candidate-interface">transfer-candidate interface</a> for the exact feasibility fields.</p></details>
 </div></section>
 
 <section class="section container" id="example">
