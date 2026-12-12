@@ -9,6 +9,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from build_homepage import build as build_homepage
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -172,6 +173,9 @@ def check_example():
 
 def inspect():
     markdown_anchors.cache_clear()
+    homepage = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+    require(build_homepage(homepage, ROOT / 'docs') == homepage,
+            'Homepage embeds are stale; run python scripts/build_homepage.py')
     manifest = json.loads((ROOT / "data" / "data_inventory.json").read_text(encoding="utf-8"))
     source = manifest["source"]
     snapshot = ROOT / source["file"]
@@ -195,7 +199,8 @@ def inspect():
             links += local
             anchors += anchored
     schedule_rows = check_example()
-    return {"mat_checksum_valid": True, "root_function_names_checked": len(checked),
+    return {"homepage_embeds_current": True,
+            "mat_checksum_valid": True, "root_function_names_checked": len(checked),
             "example_files_consistent": True, "example_schedule_rows_checked": schedule_rows,
             "local_links_checked": links, "local_anchors_checked": anchors}
 

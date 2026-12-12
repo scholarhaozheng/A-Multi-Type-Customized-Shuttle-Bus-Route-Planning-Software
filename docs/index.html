@@ -7,10 +7,147 @@
   <meta name="theme-color" content="#102d34">
   <title>Multi-Type Customized Shuttle Bus Route Planning</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="method.css">
-  <script src="site.js" defer></script>
-  <script src="method.js" defer></script>
+  <style id="site-styles">
+:root{--ink:#132e35;--muted:#52676c;--dark:#102d34;--line:#d7e1e2;--soft:#eff5f4;--accent:#d4f395;--blue:#0072b2;--green:#007c63;--orange:#9e5900;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--ink);background:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1a86b7;outline-offset:5px}img{max-width:100%;height:auto;display:block}svg{display:block}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,h4{line-height:1.12;font-weight:600}h2{font-size:clamp(2.25rem,4.4vw,3.7rem);letter-spacing:-.045em;margin-bottom:24px}h2 em,h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400}h3{font-size:1.35rem;letter-spacing:-.02em}p{margin-bottom:20px}button[hidden],[hidden]{display:none!important}.container{width:min(var(--max),calc(100% - 80px));margin-inline:auto}.section{padding-block:100px}.eyebrow,.small-label,.journal-label{font-size:.76rem;letter-spacing:.1em;font-weight:650}.eyebrow{margin-bottom:27px}.section-kicker{color:#4f6b70}.small-label{display:block;color:var(--muted);margin-bottom:14px}.text-link{font-weight:600;font-size:.94rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 22px;border-radius:4px;font-size:.91rem;font-weight:650;text-decoration:none;transition:background .18s,transform .18s}.button:hover{transform:translateY(-2px)}.button-accent{background:var(--accent);color:var(--dark)}.button-outline{border:1px solid #668087;color:#fff}.button-outline:hover{background:#24434b}.button-dark{background:var(--dark);color:white}.skip-link{position:fixed;top:-100px;left:20px;background:white;padding:10px;z-index:50}.skip-link:focus{top:10px}.site-header{position:sticky;top:0;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;z-index:20;gap:20px}.brand{display:flex;align-items:center;gap:10px;line-height:1;letter-spacing:.1em;font-size:1rem;font-weight:750;text-decoration:none}.brand svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.8}.brand-sub{display:block;font-size:.57rem;letter-spacing:.12em;margin-top:7px}.site-header nav{display:flex;align-items:center;gap:27px}.site-header nav a{font-size:.88rem;font-weight:550;text-decoration:none}.site-header nav a:hover{color:#146c71}.nav-github{border-left:1px solid var(--line);padding-left:27px}.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:4px;padding:8px 13px;min-height:44px}
+.hero{background:var(--dark);color:white;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;padding-block:80px 64px;align-items:center}.hero .eyebrow{font-size:.72rem;letter-spacing:.11em;color:#d3e1e2;display:flex;gap:17px;flex-wrap:wrap}.hero .eyebrow span{color:var(--accent)}.project-name{font-size:1rem;color:#d4e1e2;margin-bottom:20px;max-width:400px}.hero h1{font-size:clamp(3rem,4.7vw,4.5rem);letter-spacing:-.055em;line-height:1.06;margin-bottom:27px}.hero h1 em{color:var(--accent)}.hero-intro{color:#d0dedf;font-size:1.05rem;line-height:1.75;max-width:525px;margin-bottom:30px}.authors{font-size:.82rem;color:#bacdd0;margin:30px 0 0}.hero-bottom{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid #345057;padding-block:23px;font-size:.71rem;letter-spacing:.07em}.hero-bottom a{font-size:.83rem;letter-spacing:0;color:var(--accent)}.service-sequence{border:1px solid #49646b;border-radius:10px;padding:26px 30px 20px;background:linear-gradient(145deg,#24464e,#15353d);box-shadow:0 25px 70px #061b2133}.sequence-label{display:flex;justify-content:space-between;gap:10px;color:#d2e3e4;font-size:.64rem;letter-spacing:.07em;border-bottom:1px solid #45616a;padding-bottom:17px}.sequence-label span:last-child{color:var(--accent)}.service-sequence h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2.05rem;line-height:1.2;margin:23px 0 22px;letter-spacing:-.02em}.sequence{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:116px 116px;gap:20px 12px;padding-block:10px 24px}.sequence:before,.sequence:after{content:"";position:absolute;height:2px;left:15%;right:15%;top:32px;background:#8cb7bc}.sequence:after{top:168px}.sequence-stop{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.45;font-size:.85rem;min-height:90px}.stop-mark{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:7px;font-size:.83rem;background:var(--accent);border:2px solid var(--accent);color:var(--dark);font-weight:700;border-radius:50%;box-shadow:0 0 0 7px #20424a}.delivery .stop-mark{background:#20424a;color:var(--accent);border-radius:5px}.depot .stop-mark{border-radius:4px;width:20px;height:20px;margin:12px 0 19px;background:#e6eff0;border-color:#e6eff0}.sequence-stop small{font-size:.875rem;color:#bbced1;white-space:normal;margin-top:3px}.sequence-footer{display:flex;gap:18px;align-items:center;border-top:1px solid #45616a;padding-top:17px}.sequence-footer strong{font-size:1.35rem;color:var(--accent);line-height:1.3;white-space:nowrap}.sequence-footer strong span{font-size:.75rem;color:#fff;display:block;font-weight:400}.sequence-footer p{margin:0 0 0 auto;font-size:.72rem;color:#c6d8db;line-height:1.65}.example-summary{border-bottom:1px solid var(--line);background:#f6f9f8}.band-grid{display:grid;grid-template-columns:repeat(4,1fr);padding-block:29px}.band-grid>div{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-left:34px}.band-grid>div:first-child{padding-left:0}.band-grid>div:last-child{border:0}.band-grid strong{font-size:2.4rem;line-height:1.2;font-weight:550;letter-spacing:-.04em}.band-grid span{font-size:.83rem;color:var(--muted);margin-top:6px}
+.section-heading{display:grid;grid-template-columns:1.15fr 1fr;gap:70px;align-items:end;margin-bottom:43px}.section-heading h2{margin:0}.section-heading>p{color:var(--muted);margin:0;max-width:500px}.scope-note{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:23px;margin:31px 0 0}.method-section{background:var(--soft)}.method-detail{display:flex;align-items:center;justify-content:space-between;gap:40px;border-top:1px solid #cad9d9;padding-top:26px;margin-top:21px}.method-detail p{font-size:.92rem;color:var(--muted);margin:0}.method-detail strong{color:var(--ink)}.method-detail .button{flex-shrink:0}.scope-detail{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:32px}.scope-detail summary,.citation-block summary{cursor:pointer;padding:20px 0;font-size:.96rem;font-weight:650;min-height:52px}.scope-detail[open] summary{margin-bottom:5px}.scope-detail p{font-size:.92rem;color:var(--muted);max-width:970px}.scope-detail summary::marker,.citation-block summary::marker{color:#397d7d}
+.experiment-label{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:5px;background:#f7faf9;padding:14px 20px;margin-bottom:28px;font-size:.85rem}.experiment-label span{color:var(--muted)}.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start}.route-figure{margin:0;border:1px solid var(--line);border-radius:5px;overflow:hidden}.figure-toolbar{padding:17px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.figure-toolbar h3{font-size:1rem;margin:0}.route-switch{display:flex;background:#edf3f2;padding:3px;border-radius:5px}.route-switch button{font-size:.78rem;border:0;background:transparent;border-radius:3px;min-height:40px;padding:6px 11px;color:var(--muted)}.route-switch button[aria-pressed=true]{background:var(--dark);color:#fff}.route-figure img{width:100%;padding:13px 16px 0}.route-figure figcaption,.schedule-figure figcaption{color:var(--muted);font-size:.82rem;line-height:1.65;padding:15px 22px 23px}.route-figure figcaption a,.schedule-figure figcaption a{display:inline-block;margin-top:6px;font-weight:600}.route-figure noscript p{padding:0 22px}.result-panel{padding-top:8px}.score-pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px}.score-pair>div{border-bottom:2px solid #bdcdcf;padding-bottom:20px}.score-pair span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:7px}.score-pair strong{font-size:clamp(1.6rem,2.5vw,2.1rem);font-weight:550;line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.score-pair .best-score{border-color:#247d6c}.best-score strong{color:#146b5c}.score-table{border-collapse:collapse;width:100%;font-size:.88rem}.score-table caption{text-align:left;font-size:1.05rem;font-weight:650;color:var(--ink);margin-bottom:10px}.score-table td,.score-table th{text-align:right;padding:10px 0 10px 15px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.score-table th:first-child{text-align:left;padding-left:0}.score-table thead{font-size:.76rem;color:var(--muted)}.score-table tbody th{font-weight:450}.interpretation{font-size:.92rem;color:var(--muted);margin:20px 0 27px}.route-list{padding:20px 23px;background:#f2f6f6;border-radius:5px}.route-list h4{font-size:1rem;margin-bottom:19px}.route-list p{display:grid;grid-template-columns:32px 1fr;gap:1px 10px;align-items:center;margin-bottom:15px;font-size:.91rem}.route-list p:last-child{margin-bottom:0}.route-list small{grid-column:2;color:var(--muted);font-size:.76rem}.vehicle{font-size:.86rem;font-weight:700}.v1{color:var(--blue)}.v2{color:var(--green)}.v3{color:var(--orange)}.small-note{font-size:.82rem;color:var(--muted);margin:14px 0 0;line-height:1.65}.schedule-heading{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:end;margin:60px 0 23px}.schedule-heading h3{font-size:2rem;margin-bottom:0}.schedule-heading p:last-child{font-size:.94rem;color:var(--muted);margin:0}.schedule-figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:5px;padding-top:20px}.schedule-figure img{width:min(660px,100%);margin:auto;padding-inline:18px}.schedule-figure figcaption{max-width:760px;margin:auto}.return-grid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding-block:25px;gap:30px}.return-grid>div{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:4px 9px}.return-grid strong{font-size:1.7rem;font-weight:550;line-height:1.3;font-variant-numeric:tabular-nums}.return-grid strong small{font-size:.85rem;font-weight:400}.return-grid div>span:last-child{grid-column:2;font-size:.8rem;color:var(--muted)}.configuration-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.configuration-grid h4{font-size:1.05rem}.configuration-grid ul{font-size:.9rem;color:var(--muted);padding-left:20px}.download-links{display:flex;gap:13px 26px;flex-wrap:wrap;font-size:.84rem;padding:3px 0 24px;font-weight:600}
+.run-section{background:#eff4f6}.run-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.run-steps{padding-left:24px;margin:0}.run-steps li{padding-left:12px;margin-bottom:22px}.run-steps li::marker{color:#3e727c;font-weight:600}.run-steps strong{font-size:1.04rem}.run-steps p{margin:6px 0 0;font-size:.94rem;color:var(--muted)}code{font-family:"Cascadia Code",Consolas,"Liberation Mono",monospace;font-size:.88em;overflow-wrap:anywhere}.runtime-note{font-size:.88rem;color:var(--muted);padding-left:36px;margin-bottom:0}.code-card{background:#132d36;color:#e6eff1;border-radius:6px;overflow:hidden}.code-header{display:flex;align-items:center;justify-content:space-between;padding:17px 23px;border-bottom:1px solid #36515a;font-size:.72rem;letter-spacing:.07em;gap:10px}.copy-button{font-size:.8rem;letter-spacing:0;padding:6px 12px;border:1px solid #6f858b;border-radius:4px;background:transparent;color:inherit;min-height:40px}.copy-button:hover{background:#ffffff15}.code-card pre{padding:25px 26px;margin:0;font-size:1rem;line-height:1.9;white-space:pre-wrap}.code-card pre code{font-size:.95em;color:var(--accent)}.code-output{border-top:1px solid #36515a;padding:20px 26px;background:#0b252d}.code-output span{display:block;font-size:.68rem;letter-spacing:.08em;color:#b3c7cc;margin-bottom:9px}.code-output code{white-space:pre-wrap;font-size:.85rem}.output-note{font-size:.86rem;color:var(--muted);margin:17px 0 0}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:48px}.resource-grid a{border-top:2px solid #a5bfc6;text-decoration:none;padding:22px 0 0}.resource-grid a:hover strong{text-decoration:underline;text-underline-offset:4px}.resource-grid span{display:block;font-size:.72rem;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}.resource-grid strong{font-size:1.15rem;font-weight:600}.resource-grid p{font-size:.9rem;color:var(--muted);margin:9px 0 0}.paper-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}.paper-grid>div>p{color:var(--muted);font-size:.96rem}.paper-card{background:#f7f9f5;border-left:4px solid #9bbc65;padding:37px 36px}.journal-label{color:var(--muted);font-size:.7rem;display:block;margin-bottom:23px}.paper-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.9rem;line-height:1.3;margin-bottom:22px}.paper-card p{font-size:.92rem;color:var(--muted)}.paper-card a{font-size:.87rem}.citation-block{border-block:1px solid var(--line);margin-top:48px}.citation-block summary{display:list-item}.citation-block summary span{float:right;font-size:.84rem;color:var(--muted);font-weight:400}.citation-actions{display:flex;align-items:center;gap:20px;font-size:.88rem;margin:4px 0 18px}.citation-block pre{background:#f3f6f6;margin:0 0 22px;padding:23px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}.site-footer{background:var(--dark);color:#dbe5e6;padding-block:35px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.footer-inner strong{font-size:.8rem;letter-spacing:.07em}.footer-inner span{display:block;font-size:.82rem;color:#afc4c8;margin-top:5px}.footer-inner>div:last-child{display:flex;gap:24px;font-size:.83rem}.copy-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;border:1px solid #587980;border-radius:5px;padding:10px 20px;z-index:30;font-size:.88rem;margin:0;box-shadow:0 5px 20px #0002}.copy-status:empty{display:none}
+@media(min-width:1500px){.hero-grid{padding-block:95px 80px}}
+@media(max-width:1050px){.site-header{padding:16px 25px}.site-header nav{gap:19px}.nav-github{padding-left:19px}.hero-grid{gap:35px}.container{width:calc(100% - 50px)}.hero h1{font-size:3.5rem}.hero .actions{gap:12px}.hero .button{font-size:.83rem;padding:11px 15px}.section-heading,.run-grid,.paper-grid{gap:40px}.example-grid{gap:30px}.figure-toolbar{flex-direction:column;align-items:flex-start;gap:13px}.score-table{font-size:.81rem}.service-sequence{padding:22px}.sequence-label{font-size:.59rem}.band-grid>div{padding-left:22px}}
+@media(max-width:800px){html{scroll-padding-top:88px}.site-header{flex-wrap:wrap;padding:15px 23px}.menu-toggle{display:block}.site-header nav{width:100%;display:flex;flex-wrap:wrap;gap:3px 16px;border-top:1px solid var(--line);padding-top:10px}.site-header nav a{padding:9px 0}.site-header nav.is-collapsed{display:none}.nav-github{border-left:0}.hero-grid{grid-template-columns:1fr;gap:38px;padding-block:50px 40px}.hero-copy{max-width:620px}.hero h1{font-size:clamp(3rem,8vw,4.3rem)}.hero-intro{max-width:600px}.service-sequence{max-width:570px;width:100%;justify-self:center;padding:25px 30px}.hero-bottom{font-size:.63rem;align-items:flex-start}.hero-bottom>span{max-width:310px}.hero-bottom>a{flex-shrink:0;font-size:.76rem}.section{padding-block:70px}.section-heading{gap:23px;grid-template-columns:1fr;margin-bottom:33px}.section-heading>p{max-width:650px}.method-detail{gap:25px;align-items:flex-start}.example-grid{grid-template-columns:1fr;gap:32px}.route-figure{width:100%;max-width:600px;margin-inline:auto}.figure-toolbar{flex-direction:row;align-items:center}.route-figure img{max-width:520px;margin:auto}.result-panel{padding:0}.score-pair strong{font-size:2.2rem}.score-table{font-size:.94rem}.route-list{max-width:none}.schedule-heading{grid-template-columns:1fr;gap:16px;margin-top:43px}.schedule-figure img{padding-inline:3px}.return-grid{gap:16px}.return-grid strong{font-size:1.3rem}.return-grid div>span:last-child{grid-column:1 / -1;font-size:.76rem}.configuration-grid{gap:24px}.run-grid,.paper-grid{grid-template-columns:1fr;gap:32px}.runtime-note{padding-left:36px}.resource-grid{gap:21px}.resource-grid strong{font-size:1.05rem}.paper-card{max-width:650px}.paper-section .actions{margin-top:26px}.footer-inner{align-items:flex-start;flex-direction:column}.band-grid{grid-template-columns:1fr 1fr;gap:22px 0;padding-block:25px}.band-grid>div{padding-left:28px}.band-grid>div:nth-child(3){padding-left:0}.band-grid>div:nth-child(2){border:0}}
+@media(max-width:480px){body{font-size:16px}.container{width:calc(100% - 36px)}.site-header{padding:13px 18px}.brand{font-size:.9rem}.brand svg{width:30px}.hero-grid{padding-top:36px;gap:32px}.hero .eyebrow{font-size:.65rem;gap:8px 15px;margin-bottom:21px}.project-name{font-size:.91rem}.hero h1{font-size:3rem}.hero-intro{font-size:1rem}.hero .actions{flex-direction:column;align-items:stretch;gap:12px}.hero .button{font-size:.92rem}.authors{font-size:.76rem;margin-top:23px}.service-sequence{padding:20px 16px}.sequence-label{font-size:.55rem;gap:8px}.service-sequence h2{font-size:1.85rem}.sequence-stop{font-size:.875rem}.sequence-stop small{font-size:.875rem}.sequence-footer p{font-size:.67rem}.hero-bottom{flex-direction:column;gap:12px;padding-block:19px}.hero-bottom>span{max-width:none;font-size:.6rem}.hero-bottom>a{font-size:.84rem}.band-grid strong{font-size:2rem}.band-grid span{font-size:.78rem}.band-grid>div{padding-left:18px}.section{padding-block:58px}h2{font-size:2.6rem}.section-heading{gap:19px}.section-heading>p{font-size:.97rem}.eyebrow{font-size:.68rem;margin-bottom:21px}.method-detail{flex-direction:column;gap:18px}.experiment-label{padding:14px 16px;gap:5px;font-size:.83rem}.figure-toolbar{padding:14px;gap:10px;flex-wrap:wrap}.figure-toolbar h3{font-size:.94rem}.route-switch{width:100%}.route-switch button{flex:1;font-size:.85rem}.route-figure img{padding:8px 0 0}.route-figure figcaption,.schedule-figure figcaption{font-size:.81rem;padding:14px 16px 18px}.score-pair{gap:18px}.score-pair strong{font-size:1.8rem}.score-pair span{font-size:.8rem}.score-table{font-size:.83rem}.score-table td,.score-table th{padding-left:11px}.score-table thead{font-size:.73rem}.route-list{padding:20px}.route-list p{font-size:.9rem}.schedule-heading h3{font-size:1.7rem}.schedule-figure{padding-top:12px}.schedule-figure img{padding:0}.return-grid{grid-template-columns:1fr;gap:17px;padding-block:20px}.return-grid>div{grid-template-columns:32px 1fr;gap:2px 9px}.return-grid div>span:last-child{grid-column:2;font-size:.83rem}.return-grid strong{font-size:1.55rem}.configuration-grid{grid-template-columns:1fr;gap:12px}.download-links{gap:16px 20px}.run-grid{gap:26px}.run-steps{padding-left:21px}.run-steps li{padding-left:5px}.runtime-note{padding-left:26px;font-size:.85rem}.code-header{padding:14px 18px;font-size:.66rem}.code-card pre{padding:22px 20px;font-size:.95rem}.code-output{padding:18px 20px}.code-output code{font-size:.78rem}.resource-grid{grid-template-columns:1fr;gap:23px;margin-top:35px}.resource-grid a{padding-top:17px}.resource-grid span{margin-bottom:8px}.resource-grid strong{font-size:1.15rem}.paper-card{padding:28px 24px}.paper-card h3{font-size:1.65rem}.paper-card .journal-label{font-size:.63rem}.paper-section .actions{align-items:flex-start;gap:20px}.citation-block pre{padding:18px;font-size:.79rem}.footer-inner>div:last-child{flex-wrap:wrap;gap:17px 25px}.footer-inner strong{font-size:.73rem}.copy-status{width:calc(100% - 36px);text-align:center}}
+@media(max-width:360px){.brand{font-size:.85rem;letter-spacing:.04em;gap:7px}.brand svg{width:26px}.site-header{gap:12px}.hero h1{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.site-header,.hero .actions,.menu-toggle,.copy-button,.route-switch,.copy-status{display:none!important}.hero{background:white;color:var(--ink)}.hero *{color:var(--ink)!important}.section{padding-block:30px}.container{width:100%}.hero-grid{padding:20px 0}.service-sequence{display:none}.hero-grid,.section-heading,.run-grid,.paper-grid{display:block}.site-footer{background:white;color:var(--ink)}details{display:block}figure,article{break-inside:avoid}a{text-decoration:none}.hero-bottom,.example-summary{display:none}}
+.research-dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.research-dimensions h3 { font-size: 1.18rem; margin-bottom: 12px; }
+.research-dimensions p { color: var(--muted); font-size: .94rem; margin: 0; }
+.model-reference { display: flex; justify-content: space-between; gap: 30px; align-items: baseline; }
+.model-reference a { white-space: nowrap; }
+.search-figure { margin: 0; }
+.search-plate { background: white; border: 1px solid #bacdce; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 34px #14363b06; }
+.search-plate-heading { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 23px 28px; border-bottom: 1px solid var(--line); }
+.search-plate-heading h3 { font-size: 1.2rem; margin: 0 0 7px; }
+.search-plate-heading p { font-size: .84rem; color: var(--muted); margin: 0; }
+.operator-family { font-size: .85rem; text-align: right; line-height: 1.65; color: var(--muted); }
+.operator-family strong { color: var(--ink); font-weight: 600; }
+.search-controls { display: flex; align-items: center; gap: 8px; padding: 16px 28px; border-bottom: 1px solid var(--line); background: #fbfcfc; }
+.search-controls button { border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); font-size: .875rem; padding: 9px 14px; min-height: 44px; }
+.search-controls button[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: white; }
+.search-controls .search-play { margin-left: auto; background: #eff5f4; border-color: #bacdce; display: inline-flex; align-items: center; gap: 9px; }
+.search-play svg { width: 15px; height: 15px; fill: currentColor; }
+.exchange-layout { display: grid; grid-template-columns: 1.65fr 1fr; }
+.exchange-drawing { min-width: 0; padding: 25px 28px 20px; border-right: 1px solid var(--line); }
+.exchange-scene { position: relative; height: 316px; margin: 0 5px; }
+.route-label { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; font-weight: 650; }
+.route-label span:last-child { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.route-label.route-a { top: 0; color: var(--blue); }
+.route-label.route-b { top: 225px; color: var(--green); }
+.route-line { position: absolute; left: 3%; right: 3%; height: 2px; top: 60px; background: #9ab6c1; }
+.route-line.route-b { top: 285px; background: #9abbaf; }
+.route-line::before, .route-line::after { content: ""; position: absolute; width: 11px; height: 11px; top: -4px; background: #5e777e; border-radius: 1px; }
+.route-line::before { left: 0; }
+.route-line::after { right: 0; }
+.route-direction { position: absolute; right: 8%; top: -4px; width: 9px; height: 9px; border-top: 2px solid #688b93; border-right: 2px solid #688b93; transform: rotate(45deg); }
+.removed-pairs { position: absolute; top: 112px; left: 4%; right: 4%; height: 91px; border: 1px dashed #9eb4ad; border-radius: 5px; background: #f7faf4; }
+.removed-pairs-label { position: absolute; left: 14px; top: 8px; font-size: .76rem; letter-spacing: .03em; color: #526a60; }
+.pool-empty { position: absolute; inset: 36px 12px 10px; text-align: center; font-size: .82rem; color: #627568; }
+.removed-pairs.has-requests { border-style: solid; background: #f1f8e7; }
+.removed-pairs.has-requests .pool-empty { visibility: hidden; }
+.visit-token { position: absolute; display: grid; place-items: center; width: 39px; height: 39px; margin-left: -19.5px; background: white; border: 1.5px solid #637d85; border-radius: 50%; color: var(--ink); font-size: .875rem; font-weight: 650; z-index: 2; }
+.visit-token.drop-off { border-radius: 5px; }
+.visit-token.exchanged { border-color: #6a893c; background: #e6f4cf; box-shadow: 0 0 0 3px #d4f39532; }
+.exchange-legend { display: flex; flex-wrap: wrap; gap: 7px 17px; font-size: .8rem; color: var(--muted); border-top: 1px solid #e6eded; padding-top: 14px; margin: 0; }
+.exchange-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.exchange-legend i { width: 10px; height: 10px; border: 1.3px solid #637d85; border-radius: 50%; }
+.exchange-legend .drop-off { border-radius: 2px; }
+.exchange-legend .depot { border-radius: 1px; background: #5e777e; border-color: #5e777e; }
+.stage-description { padding: 29px 30px; }
+.stage-description .small-label { font-size: .75rem; margin-bottom: 20px; }
+.stage-description h4 { font-size: 1.4rem; line-height: 1.28; margin: 0 0 18px; letter-spacing: -.025em; }
+.stage-description p { font-size: .95rem; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+.stage-description .stage-note { border-top: 1px solid var(--line); padding-top: 17px; margin-bottom: 0; font-size: .85rem; }
+.search-flow { display: grid; grid-template-columns: 1fr 30px 1.12fr 30px 1fr; align-items: center; gap: 15px; padding: 25px 28px; background: var(--dark); color: white; }
+.search-flow h4 { font-size: 1.02rem; margin: 0 0 8px; line-height: 1.3; }
+.search-flow p { font-size: .85rem; line-height: 1.6; margin: 0; color: #c5d8db; }
+.flow-connector { height: 1px; background: #9db8be; position: relative; }
+.flow-connector::after { content: ""; width: 7px; height: 7px; border-top: 1px solid #9db8be; border-right: 1px solid #9db8be; transform: rotate(45deg); position: absolute; right: 0; top: -3px; }
+.best-archive { margin-top: 12px; padding-top: 11px; border-top: 1px solid #49646c; font-size: .8rem; color: var(--accent); line-height: 1.5; }
+.best-archive strong { display: block; font-size: .88rem; }
+.search-feedback { display: grid; grid-template-columns: auto 1fr 1fr; gap: 25px; padding: 24px 28px; background: #f7faf8; border-bottom: 1px solid var(--line); }
+.feedback-return { display: flex; align-items: center; gap: 10px; font-size: .87rem; font-weight: 600; align-self: center; }
+.feedback-return svg { width: 38px; height: 32px; stroke: #397c70; fill: none; stroke-width: 1.5; }
+.feedback-note { padding-left: 24px; border-left: 1px solid #c9d9d4; }
+.feedback-note h4 { font-size: .9rem; margin-bottom: 7px; line-height: 1.4; }
+.feedback-note p { font-size: .84rem; line-height: 1.6; color: var(--muted); margin: 0; }
+.search-exit { font-size: .88rem; margin: 0; padding: 17px 28px; color: var(--muted); }
+.search-exit strong { color: var(--ink); font-weight: 600; }
+.search-figure > figcaption { color: var(--muted); font-size: .83rem; line-height: 1.65; margin-top: 16px; max-width: 900px; }
+.search-fallback { font-size: .9rem; line-height: 1.7; padding-left: 22px; margin-top: 18px; }
+.search-fallback li { margin-bottom: 7px; }
+.search-figure.enhanced .search-fallback { display: none; }
+.method-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 1050px) {
+  .exchange-layout { grid-template-columns: 1.4fr 1fr; }
+  .search-controls { flex-wrap: wrap; }
+  .stage-description { padding: 25px; }
+  .search-feedback { grid-template-columns: 1fr 1fr; }
+  .feedback-return { grid-column: 1 / -1; }
+  .feedback-note { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 800px) {
+  .research-dimensions { grid-template-columns: 1fr; gap: 22px; }
+  .research-dimensions h3 { margin-bottom: 8px; }
+  .model-reference { display: block; }
+  .model-reference a { display: inline-block; margin-top: 15px; }
+  .exchange-layout { grid-template-columns: 1fr; }
+  .exchange-drawing { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stage-description { min-height: 246px; }
+  .stage-description .small-label { margin-bottom: 13px; }
+  .stage-description h4 { margin-bottom: 12px; }
+  .search-flow { gap: 15px; padding: 25px; grid-template-columns: 1fr; }
+  .flow-connector { width: 1px; height: 17px; margin-left: 7px; }
+  .flow-connector::after { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }
+  .best-archive { max-width: 320px; }
+}
+@media (max-width: 480px) {
+  .search-plate-heading { padding: 20px; flex-direction: column; align-items: flex-start; gap: 11px; }
+  .operator-family { text-align: left; font-size: .875rem; }
+  .search-controls { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 18px; gap: 8px; }
+  .search-controls button { text-align: center; padding: 9px 7px; }
+  .search-controls .search-play { grid-column: 1 / -1; margin: 0; justify-content: center; }
+  .exchange-drawing { padding: 23px 17px 19px; }
+  .exchange-scene { margin-inline: 0; }
+  .route-label { font-size: .875rem; }
+  .route-label span:last-child { font-size: .8rem; }
+  .visit-token { width: 34px; height: 39px; margin-left: -17px; font-size: .875rem; }
+  .exchange-legend { font-size: .8rem; gap: 7px 13px; }
+  .removed-pairs { left: 1%; right: 1%; }
+  .pool-empty { font-size: .82rem; }
+  .stage-description { padding: 24px 20px; min-height: 300px; }
+  .stage-description h4 { font-size: 1.3rem; }
+  .search-feedback { grid-template-columns: 1fr; gap: 20px; padding: 23px 20px; }
+  .feedback-note { border-top: 1px solid #c9d9d4; padding-top: 15px; }
+  .feedback-note h4, .feedback-note p { font-size: .875rem; }
+  .search-flow { padding: 24px 20px; }
+  .search-flow p, .search-exit { font-size: .875rem; }
+  .search-exit { padding: 18px 20px; }
+}
+@media print {
+  .search-controls { display: none!important; }
+  .search-flow { background: white; color: var(--ink); }
+  .search-flow p, .best-archive { color: var(--ink); }
+  .search-figure.enhanced .search-fallback { display: block; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to content</a>
@@ -19,6 +156,34 @@
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
   <nav id="navigation" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#algorithm">Algorithm</a><a href="#example">Example</a><a href="#run">Run the code</a><a href="#paper">Paper</a><a class="nav-github" href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software">GitHub</a></nav>
 </header>
+<script id="navigation-script">
+"use strict";
+
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.getElementById("navigation");
+menuButton.hidden = false;
+navigation.classList.add("is-collapsed");
+function closeMenu() {
+  menuButton.setAttribute("aria-expanded", "false");
+  navigation.classList.add("is-collapsed");
+  menuButton.textContent = "Menu";
+}
+menuButton.addEventListener("click", () => {
+  const open = menuButton.getAttribute("aria-expanded") !== "true";
+  menuButton.setAttribute("aria-expanded", String(open));
+  navigation.classList.toggle("is-collapsed", !open);
+  menuButton.textContent = open ? "Close" : "Menu";
+});
+navigation.addEventListener("click", event => {
+  if (event.target.closest("a")) closeMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+</script>
 <main>
 <section class="hero" id="top">
   <div class="container hero-grid">
@@ -134,7 +299,7 @@
   <div class="section-heading"><h2>Six-request<br><em>routing example.</em></h2><p>Initial and best visited routes for six passenger requests, three vehicles and two depots. The service timetable records each vehicle’s pickup and drop-off sequence and passenger loads.</p></div>
   <div class="experiment-label"><strong>Synthetic example</strong><span>Seed 7 · 5 iterations · 3 candidates per iteration · transfers off</span></div>
   <div class="example-grid">
-    <figure class="route-figure"><div class="figure-toolbar"><h3 id="route-heading">Best visited routes</h3><div class="route-switch" role="group" aria-label="Choose route plan" hidden><button type="button" data-plan="initial" aria-pressed="false">Initial</button><button type="button" data-plan="best" aria-pressed="true">Best visited</button></div></div><img id="route-map" src="assets/routes-best.svg" width="411" height="443" alt="Best visited routes on synthetic coordinates: V1 serves requests 4 then 3, V2 serves 5 then 6, and V3 serves 2 then 1. Each vehicle returns to its depot."><figcaption>Circles: pickups (P). Triangles: drop-offs (D). Squares: depots. Arrows show direction; coordinates are synthetic kilometres. <a id="map-full" href="assets/routes-best.svg" target="_blank" rel="noopener">View full-size map</a></figcaption><noscript><p><a href="assets/routes-initial.svg">View the initial route map</a></p></noscript></figure>
+    <figure class="route-figure"><div class="figure-toolbar"><h3 id="route-heading">Best visited routes</h3><div class="route-switch" role="group" aria-label="Choose route plan" hidden><button type="button" data-plan="initial" aria-pressed="false">Initial</button><button type="button" data-plan="best" aria-pressed="true">Best visited</button></div></div><img id="route-map" loading="lazy" decoding="async" src="assets/routes-best.svg" width="411" height="443" alt="Best visited routes on synthetic coordinates: V1 serves requests 4 then 3, V2 serves 5 then 6, and V3 serves 2 then 1. Each vehicle returns to its depot."><figcaption>Circles: pickups (P). Triangles: drop-offs (D). Squares: depots. Arrows show direction; coordinates are synthetic kilometres. <a id="map-full" href="assets/routes-best.svg" target="_blank" rel="noopener">View full-size map</a></figcaption><noscript><p><a href="assets/routes-initial.svg">View the initial route map</a></p></noscript></figure>
     <div class="result-panel"><p class="small-label">WEIGHTED OBJECTIVE · LOWER IS BETTER</p><div class="score-pair"><div><span>Initial</span><strong>0.691171</strong></div><div class="best-score"><span>Best visited</span><strong>0.609657</strong></div></div><div class="result-table-wrap"><table class="score-table"><caption>Objective components</caption><thead><tr><th scope="col">Component</th><th scope="col">Initial</th><th scope="col">Best visited</th></tr></thead><tbody><tr><th scope="row">Cost terms</th><td>0.097304</td><td>0.118600</td></tr><tr><th scope="row">Service-quality penalties</th><td>0.593868</td><td>0.491057</td></tr></tbody></table></div><p class="interpretation">Service-quality penalties fall while cost terms rise. Their combined score improves; all six requests remain served by three vehicles.</p><div class="route-list" aria-live="polite" aria-atomic="true"><h4 id="route-list-heading">Best visited stop order</h4><p><strong class="vehicle v1">V1</strong><span id="route-v1">P4 · D4 · P3 · D3</span><small>Depot 1 · 2 seats</small></p><p><strong class="vehicle v2">V2</strong><span id="route-v2">P5 · D5 · P6 · D6</span><small>Depot 2 · 3 seats</small></p><p><strong class="vehicle v3">V3</strong><span id="route-v3">P2 · D2 · P1 · D1</span><small>Depot 1 · 4 seats</small></p></div><p class="small-note">Each route begins and ends at the named depot. P4 and D4 are the pickup and drop-off of the same request.</p></div>
   </div>
   <div class="schedule-heading"><div><p class="small-label">BEST VISITED PLAN</p><h3>Service schedules and passenger loads</h3></div><p>All three vehicles reach a peak load of one passenger and return before the 180-minute deadline.</p></div>
@@ -173,5 +338,177 @@ Best visited score: 0.609657335</code></div></div><p class="output-note">Outputs
 </main>
 <footer class="site-footer"><div class="container footer-inner"><div><strong>CUSTOMIZED SHUTTLE BUS ROUTE PLANNING</strong></div><div><a href="#top">Back to top</a><a href="https://doi.org/10.3390/info12100429">Publication</a><a href="https://github.com/scholarhaozheng/A-Multi-Type-Customized-Shuttle-Bus-Route-Planning-Software">GitHub repository</a></div></div></footer>
 <p class="copy-status" role="status" aria-live="polite"></p>
+<script id="site-script">
+"use strict";
+
+const routePlans = {
+  initial: {
+    title: "Initial routes", heading: "Initial stop order", image: "assets/routes-initial.svg",
+    routes: ["P1 · P2 · D1 · D2", "P3 · P4 · D3 · D4", "P5 · P6 · D5 · D6"],
+    alt: "Initial routes on synthetic coordinates: V1 serves requests 1 and 2, V2 serves 3 and 4, and V3 serves 5 and 6. Each route visits both pickups before the drop-offs and returns to its depot."
+  },
+  best: {
+    title: "Best visited routes", heading: "Best visited stop order", image: "assets/routes-best.svg",
+    routes: ["P4 · D4 · P3 · D3", "P5 · D5 · P6 · D6", "P2 · D2 · P1 · D1"],
+    alt: "Best visited routes on synthetic coordinates: V1 serves requests 4 then 3, V2 serves 5 then 6, and V3 serves 2 then 1. Each vehicle returns to its depot."
+  }
+};
+const routeSwitch = document.querySelector(".route-switch");
+routeSwitch.hidden = false;
+routeSwitch.addEventListener("click", event => {
+  const button = event.target.closest("button[data-plan]");
+  if (!button) return;
+  const plan = routePlans[button.dataset.plan];
+  document.getElementById("route-heading").textContent = plan.title;
+  document.getElementById("route-list-heading").textContent = plan.heading;
+  const map = document.getElementById("route-map");
+  map.src = plan.image;
+  map.alt = plan.alt;
+  document.getElementById("map-full").href = plan.image;
+  plan.routes.forEach((route, i) => { document.getElementById(`route-v${i + 1}`).textContent = route; });
+  routeSwitch.querySelectorAll("button").forEach(item => {
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+});
+
+let statusTimer;
+const copyStatus = document.querySelector(".copy-status");
+document.querySelectorAll("[data-copy]").forEach(button => {
+  if (!navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+      copyStatus.textContent = button.dataset.copy === "bibtex" ? "BibTeX copied." : "Example code copied.";
+    } catch {
+      copyStatus.textContent = "Copy unavailable. Select and copy the text below.";
+    }
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { copyStatus.textContent = ""; }, 4000);
+  });
+});
+</script>
+<script id="method-script">
+"use strict";
+
+(() => {
+  const figure = document.querySelector(".search-figure");
+  if (!figure) return;
+  const controls = figure.querySelector(".search-controls");
+  const tokens = [...figure.querySelectorAll("[data-token]")];
+  const pool = figure.querySelector(".removed-pairs");
+  const play = figure.querySelector(".search-play");
+  const playLabel = play.querySelector("span");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const layouts = [
+    {P1:[17,41], P2:[39,41], D1:[61,41], D2:[83,41], P3:[17,266], P4:[39,266], D3:[61,266], D4:[83,266]},
+    {P1:[17,41], P2:[23,151], D1:[61,41], D2:[40,151], P3:[60,151], P4:[39,266], D3:[77,151], D4:[83,266]},
+    {P1:[17,41], D1:[39,41], P3:[61,41], D3:[83,41], P2:[17,266], D2:[39,266], P4:[61,266], D4:[83,266]}
+  ];
+  const stages = [
+    {
+      title: "Select two active routes",
+      description: "For each candidate, sample removal and insertion operators from their current weights, then select two nonempty routes.",
+      note: "This illustration exchanges request 2 with request 3. Vehicle 3 and its requests remain unchanged.",
+      announcement: "Initial routes. Vehicle 1: P1, P2, D1, D2. Vehicle 2: P3, P4, D3, D4."
+    },
+    {
+      title: "Remove complete request pairs",
+      description: "Remove both pickup and delivery visits for the selected requests. Each route keeps the relative order of its remaining visits.",
+      note: "The removal pool holds P2 with D2, and P3 with D3. It represents unassigned visits, not a transfer location.",
+      announcement: "Remove requests 2 and 3. Vehicle 1 retains P1, D1. Vehicle 2 retains P4, D4."
+    },
+    {
+      title: "Reinsert on the other route",
+      description: "Test pickup and delivery positions on the receiving route. Preserve pickup-before-delivery order and check loads, time windows and return limits.",
+      note: "The illustrated exchange is feasible: V1 now serves requests 1 and 3; V2 serves requests 2 and 4.",
+      announcement: "Feasible candidate. Vehicle 1: P1, D1, P3, D3. Vehicle 2: P2, D2, P4, D4."
+    },
+    {
+      title: "Evaluate the candidate batch",
+      description: "Generate several candidates from the same current plan. Compare feasible alternatives using tabu memory and the best-score aspiration rule.",
+      note: "This exchange is one candidate. Selection depends on the other candidates and the search memory.",
+      announcement: "Candidate evaluation. The exchange is one candidate in a batch; its acceptance is not specified."
+    }
+  ];
+  let step = 0;
+  let timer;
+  let playing = false;
+
+  function stop() {
+    clearTimeout(timer);
+    timer = undefined;
+    playing = false;
+    playLabel.textContent = "Play sequence";
+    play.setAttribute("aria-pressed", "false");
+  }
+
+  function show(nextStep) {
+    const previous = tokens.map(token => token.getBoundingClientRect());
+    tokens.forEach(token => token.getAnimations().forEach(animation => animation.cancel()));
+    step = nextStep;
+    tokens.forEach(token => {
+      const position = layouts[Math.min(step, 2)][token.dataset.token];
+      token.style.left = `${position[0]}%`;
+      token.style.top = `${position[1]}px`;
+      token.classList.toggle("exchanged", ["P2", "D2", "P3", "D3"].includes(token.dataset.token));
+    });
+    const current = tokens.map(token => token.getBoundingClientRect());
+    if (!reducedMotion.matches) {
+      tokens.forEach((token, index) => {
+        const x = previous[index].left - current[index].left;
+        const y = previous[index].top - current[index].top;
+        if (Math.abs(x) + Math.abs(y) < 1) return;
+        token.animate([
+          {transform: `translate(${x}px, ${y}px)`},
+          {transform: "translate(0, 0)"}
+        ], {duration: 650, easing: "cubic-bezier(.22,.7,.25,1)"});
+      });
+    }
+    pool.classList.toggle("has-requests", step === 1);
+    controls.querySelectorAll("[data-step]").forEach(button => {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.step) === step));
+    });
+    document.getElementById("method-stage-title").textContent = stages[step].title;
+    document.getElementById("method-stage-description").textContent = stages[step].description;
+    document.getElementById("method-stage-note").textContent = stages[step].note;
+    document.getElementById("method-status").textContent = stages[step].announcement;
+    figure.dataset.stage = step;
+  }
+
+  controls.addEventListener("click", event => {
+    const button = event.target.closest("[data-step]");
+    if (!button) return;
+    stop();
+    show(Number(button.dataset.step));
+  });
+
+  function advance() {
+    if (step === stages.length - 1) { stop(); return; }
+    show(step + 1);
+    timer = setTimeout(advance, 3000);
+  }
+
+  play.addEventListener("click", () => {
+    if (playing) { stop(); return; }
+    playing = true;
+    playLabel.textContent = "Pause sequence";
+    play.setAttribute("aria-pressed", "true");
+    show(0);
+    timer = setTimeout(advance, 2000);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) stop();
+  });
+  observer.observe(figure);
+  reducedMotion.addEventListener("change", () => {
+    stop();
+    tokens.forEach(token => token.getAnimations().forEach(animation => animation.cancel()));
+  });
+  controls.hidden = false;
+  figure.classList.add("enhanced");
+})();
+</script>
 </body>
 </html>

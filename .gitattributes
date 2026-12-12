@@ -4,4 +4,7 @@
 *.json text eol=lf
 *.cff text eol=lf
 *.mat binary
+/docs/*.html text eol=lf
+/docs/*.css text eol=lf
+/docs/*.js text eol=lf
 legacy/** -text
