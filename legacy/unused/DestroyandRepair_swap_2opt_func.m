@@ -104,7 +104,6 @@ while YN == 0
             [ DeteleNumA,DemandEList ] = DestroyOperator5( a,solutionNoTsa,NoTsSolutioncell,demand,vhcstarttime,vhcendtime,demandstarttime,demandendtime,timematrix,vhcdemandtimematrix,TS,depotendtime,vhccapacity,fixedcost,cwk,ctk,vhcdepot );
             [ DeteleNumB,DemandFList ] = DestroyOperator5( b,solutionNoTsb,NoTsSolutioncell,demand,vhcstarttime,vhcendtime,demandstarttime,demandendtime,timematrix,vhcdemandtimematrix,TS,depotendtime,vhccapacity,fixedcost,cwk,ctk,vhcdepot );
         end
-        display('I am at 107!!!!!!!!!!!!!!!!!!!!!!!!!');
         AwithoutEE=solutionNoTsa;
         BwithoutFF=solutionNoTsb;
         for j=1:DeteleNumA
@@ -160,7 +159,6 @@ while YN == 0
         end
     end
 end
-display('I am at 162!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
 %%%%%%%%%%%%%%%%%%%%%%%%TS²¿·Ö
 display(['Transfering, Chain' num2str(a) ' and Chain' num2str(b) ' are being proceeded']);
 [SetTs] = TransitOrNotAndWhere0421(AwithFF,BwithEE,vhcdepot,a,b,demand,vhcstarttime,vhcendtime,demandstarttime,demandendtime,timematrix,vhcdemandtimematrix,TS,depotendtime,vhccapacity,fixedcost,cwk,ctk,op,tsop);
